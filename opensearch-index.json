@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "index.knn": true
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "chunk_id": { "type": "keyword" },
+      "text": { "type": "text" },
+      "token_count": { "type": "integer" },
+      "vector": { "type": "knn_vector", "dimension": 1024, "space_type": "cosinesimil" },
+      "metadata": {
+        "properties": {
+          "source_file_key": { "type": "keyword" },
+          "chunk_index": { "type": "integer" },
+          "content_hash": { "type": "keyword" },
+          "last_updated": { "type": "date" }
+        }
+      }
+    }
+  }
+}
